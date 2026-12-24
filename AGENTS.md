@@ -1,9 +1,6 @@
 # Agent guide
 
-Read these first:
-
-1. `kiro-workspace/steering/caredesk-workflow.md` in the workspace root: worktrees, atomic commits, PRs, merging.
-2. `specs/AGENTS.md`, then the requirements and decision records for the area you touch.
+Follow the Caredesk engineering workflow (worktrees, atomic commits, pull requests, merging), and read the Caredesk specs for the area you touch before starting.
 
 ## Rules for this repo
 

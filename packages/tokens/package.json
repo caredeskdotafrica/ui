@@ -18,11 +18,13 @@
       "require": "./dist/index.js"
     }
   },
-  "files": ["dist", "FONTS.md"],
+  "files": ["dist", "FONTS.md", "LICENSE"],
+  "engines": { "node": ">=22.14" },
   "publishConfig": { "access": "public", "provenance": true },
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run",
+    "verify:package": "npm pack --dry-run"
   }
 }

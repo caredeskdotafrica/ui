@@ -9,7 +9,7 @@
     "test": "npm run test --workspaces --if-present",
     "verify:package": "npm run verify:package --workspaces --if-present",
     "changeset": "changeset",
-    "version": "changeset version",
+    "version": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund",
     "release": "node scripts/check-release-license.mjs && npm run build && changeset publish"
   },
   "devDependencies": {

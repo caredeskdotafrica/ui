@@ -42,7 +42,7 @@ npm only lets a trusted publisher be added to a package that already exists, and
 Record the results on the release pull request. Any new commit on the candidate needs a fresh check and a fresh review.
 
 - Each published package says `"license": "MIT"` and ships `LICENSE`; `npm run verify:package` lists it.
-- The diff contains only version bumps, changelog entries and the consumed Changesets.
+- The diff contains only version bumps, changelog entries, the consumed Changesets, and the matching version lines in `package-lock.json`.
 - Versions and changelogs match the Changesets.
 - `npm run verify:package` lists only `dist/`, `package.json`, `README.md`, `LICENSE` and `FONTS.md`. No tests, sources, configuration, credentials or font files.
 - Typecheck, tests and build pass at the candidate commit.

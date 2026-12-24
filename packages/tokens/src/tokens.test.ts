@@ -36,6 +36,14 @@ describe('control edges meet WCAG 2.2 AA (3:1)', () => {
 
 describe('scales match the chosen token set', () => {
   it('brand', () => expect(brand).toEqual({ pomeloWhite: '#F9FFE3', forestGreen: '#014421' }));
+  it('colour roles: white page, forest, pomelo, chestnut accent', () =>
+    expect(colors).toEqual({
+      page: '#FFFFFF', subtle: '#F9FFE3', surface: '#FFFFFF', line: '#E1E6D1', edge: '#4C765A',
+      ink: '#014421', inkMuted: '#2D583F', primary: '#014421', onPrimary: '#F9FFE3', primarySoft: '#E7F3CD',
+      accent: '#7A3E1F', onAccent: '#FFFFFF', accentSoft: '#F4E4DD', link: '#7A3E1F',
+      success: '#1F7A4D', successSoft: '#E3F1E0', warning: '#8A5A00', warningSoft: '#FFF1CC',
+      danger: '#B3261E', dangerSoft: '#FCE7E3', info: '#1A6593', infoSoft: '#DCEBF5',
+    }));
   it('type: major third from 16px', () => expect(fontSize).toEqual({ small: 13, body: 16, h3: 20, h2: 25, h1: 31, display: 39 }));
   it('radius: pill controls, square cards', () => expect(radius).toEqual({ xs: 4, sm: 9999, md: 4, lg: 4, xl: 8 }));
   it('space: 4px base', () => expect(space).toEqual({ 0: 0, 1: 4, 2: 8, 3: 12, 4: 16, 6: 24, 8: 32, 10: 40, 12: 48, 16: 64 }));

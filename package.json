@@ -2,7 +2,7 @@
   "name": "caredesk-ui",
   "private": true,
   "license": "MIT",
-  "workspaces": ["packages/*"],
+  "workspaces": ["packages/*", "apps/*"],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
@@ -15,7 +15,7 @@
   "devDependencies": {
     "@changesets/cli": "^3.1.0",
     "tsup": "^8.5.0",
-    "typescript": "^5.8.3",
+    "typescript": "^5.9.0",
     "vitest": "^3.1.4"
   }
 }

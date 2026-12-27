@@ -1,0 +1,46 @@
+{
+  "name": "@caredesk/ui",
+  "version": "0.0.0",
+  "description": "Caredesk React components, built on @caredesk/tokens.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caredeskdotafrica/ui.git",
+    "directory": "packages/ui"
+  },
+  "sideEffects": ["**/*.css"],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": ["dist", "LICENSE"],
+  "engines": { "node": ">=22.14" },
+  "publishConfig": { "access": "public", "provenance": true },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --onSuccess \"node scripts/build-css.mjs\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify:package": "npm pack --dry-run"
+  },
+  "dependencies": {
+    "@caredesk/tokens": "^0.1.0-alpha.0"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

@@ -1,4 +1,4 @@
-/** Colour tokens. Light theme only: Caredesk apps have no dark mode. */
+/** Colour tokens. One light theme for now. A dark theme is deferred, and would add a second set of values for these same roles. */
 
 /** The two brand colours. */
 export const brand = {

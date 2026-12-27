@@ -1,4 +1,5 @@
 import { cleanup, render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { Input } from './Input';
 
@@ -32,10 +33,43 @@ describe('Input', () => {
   });
 
   it('passes native attributes through', () => {
-    render(<Input label="Email" type="email" placeholder="you@example.org" disabled />);
+    render(<Input label="Email" type="email" placeholder="name@example" disabled />);
     const f = screen.getByLabelText('Email') as HTMLInputElement;
     expect(f.type).toBe('email');
-    expect(f.placeholder).toBe('you@example.org');
+    expect(f.placeholder).toBe('name@example');
     expect(f.disabled).toBe(true);
+  });
+
+  it('links only a hint when there is no error', () => {
+    render(<Input label="Email" hint="We reply here" />);
+    const f = screen.getByLabelText('Email');
+    expect(f.getAttribute('aria-invalid')).toBeNull();
+    expect(document.getElementById(f.getAttribute('aria-describedby') ?? '')?.textContent).toBe('We reply here');
+  });
+
+  it('links only an error when there is no hint', () => {
+    render(<Input label="Email" error="Required" />);
+    const f = screen.getByLabelText('Email');
+    expect(f.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(f.getAttribute('aria-describedby') ?? '')?.textContent).toBe('Required');
+  });
+
+  it('keeps a caller aria-describedby after the generated ids', () => {
+    render(
+      <>
+        <p id="policy">Replies come from the help desk</p>
+        <Input label="Email" hint="We reply here" aria-describedby="policy" />
+      </>,
+    );
+    const ids = (screen.getByLabelText('Email').getAttribute('aria-describedby') ?? '').split(' ');
+    expect(ids).toHaveLength(2);
+    expect(ids[1]).toBe('policy');
+    expect(document.getElementById(ids[0] ?? '')?.textContent).toBe('We reply here');
+  });
+
+  it('forwards its ref to the input element', () => {
+    const ref = createRef<HTMLInputElement>();
+    render(<Input label="Email" ref={ref} />);
+    expect(ref.current?.tagName).toBe('INPUT');
   });
 });

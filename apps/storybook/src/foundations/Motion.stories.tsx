@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { CSSProperties } from 'react';
 import { colors, duration, easing, fontSize, radius, reducedMotion, space } from '@caredesk/tokens';
 import { Mono, Page, Section } from './layout';
 
@@ -47,7 +48,7 @@ export const Durations: StoryObj = {
                     '--cd-demo-distance': '500px',
                     '--cd-demo-cycle': `${duration[name] * 6 + 600}ms`,
                     '--cd-demo-easing': easing.spring,
-                  } as React.CSSProperties
+                  } as CSSProperties
                 }
               />
             </div>

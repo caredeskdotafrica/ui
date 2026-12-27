@@ -52,6 +52,7 @@
 }
 .cd-button--danger {
   background: var(--cd-color-danger-soft);
+  border-color: var(--cd-color-danger);
   color: var(--cd-color-danger);
 }
 

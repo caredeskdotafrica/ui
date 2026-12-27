@@ -29,13 +29,11 @@
     "test": "vitest run",
     "verify:package": "npm pack --dry-run"
   },
-  "dependencies": {
-    "@caredesk/tokens": "^0.1.0-alpha.0"
-  },
   "peerDependencies": {
     "react": ">=18"
   },
   "devDependencies": {
+    "@caredesk/tokens": "^0.1.0-alpha.0",
     "@testing-library/react": "^16.3.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
